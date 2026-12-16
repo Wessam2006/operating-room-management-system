@@ -1,0 +1,10 @@
+{% extends 'base.html' %}{% block content %}
+<div class="container my-4" style="max-width:760px"><div class="card"><div class="card-body p-4">
+<div class="d-flex align-items-center mb-3">
+{% if user.photo %}<img src="{{ user.photo.url }}" class="rounded-circle me-3" width="72" height="72" style="object-fit:cover">{% else %}<i class="bi bi-person-circle display-3 me-3"></i>{% endif %}
+<div><h3 class="mb-0">{{ user.display_name }}</h3><span class="badge bg-info text-dark">{{ user.role }}</span>
+{% if user.role == 'doctor' %}{% if user.doctor_profile.approved %}<span class="badge bg-success">Approved</span>{% else %}<span class="badge bg-warning text-dark">Awaiting approval</span>{% endif %}{% endif %}</div></div>
+<form method="post" enctype="multipart/form-data">{% csrf_token %}
+<h5>Account</h5><div class="row">{% for f in uf %}<div class="col-md-6 mb-3"><label class="form-label">{{ f.label }}</label>{{ f }}<div class="text-danger small">{{ f.errors }}</div></div>{% endfor %}</div>
+{% if pf %}<h5>{% if user.role == 'doctor' %}Professional details{% else %}Medical details{% endif %}</h5><div class="row">{% for f in pf %}<div class="col-md-6 mb-3"><label class="form-label">{{ f.label }}</label>{{ f }}<div class="text-danger small">{{ f.errors }}</div></div>{% endfor %}</div>{% endif %}
+<button class="btn btn-primary">Save profile</button></form></div></div></div>{% endblock %}

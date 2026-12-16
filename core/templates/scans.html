@@ -1,0 +1,5 @@
+{% extends 'base.html' %}{% block content %}
+<div class="container my-4"><div class="d-flex justify-content-between mb-3"><h3>Scans &amp; Reports</h3><a class="btn btn-primary" href="{% url 'scan_upload' %}"><i class="bi bi-upload"></i> Upload</a></div>
+<div class="table-responsive card"><table class="table mb-0"><thead><tr><th>Date</th><th>Patient</th><th>Description</th><th>Uploaded by</th><th></th></tr></thead><tbody>
+{% for s in scans %}<tr><td>{{ s.uploaded_at|date:"d M Y" }}</td><td>{{ s.patient.display_name }}</td><td>{{ s.description }}</td><td>{{ s.uploaded_by.display_name }}</td><td><a class="btn btn-sm btn-outline-primary" target="_blank" href="{% url 'scan_download' s.pk %}">Open</a></td></tr>
+{% empty %}<tr><td colspan="5" class="text-center text-muted py-4">No files yet.</td></tr>{% endfor %}</tbody></table></div></div>{% endblock %}

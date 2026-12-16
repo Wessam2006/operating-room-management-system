@@ -1,0 +1,11 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: ors_db
+      POSTGRES_USER: ors_user
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    ports: ["5433:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+volumes:
+  pgdata:
